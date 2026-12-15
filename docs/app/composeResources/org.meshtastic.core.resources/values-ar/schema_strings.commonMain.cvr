@@ -1,0 +1,11 @@
+version:0
+string|schema_ambientlighting_current|2KfZhNit2KfZhNmK
+string|schema_cannedmessage_inputeventchar_cancel|2KXZhNi62KfYoQ==
+string|schema_cannedmessage_inputeventchar_none|2YTYpyDZitmI2KzYrw==
+string|schema_detectionsensor_name|2KfZhNin2LPZhQ==
+string|schema_device_rebroadcastmode_none|2YTYpyDZitmI2KzYrw==
+string|schema_lora_region|2KfZhNis2YfYqQ==
+string|schema_meshbeacon_broadcast_message|2LHYs9in2YTYqQ==
+string|schema_network_protocolflags_no_broadcast|2YTYpyDZitmI2KzYrw==
+string|schema_rangetest_save|2K3Zgdi4
+string|schema_serial_timeout|2KfYs9iq2LrYsdmCINmI2YLYqiDYt9mI2YrZhA==
