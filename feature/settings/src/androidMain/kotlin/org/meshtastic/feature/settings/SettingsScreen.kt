@@ -82,6 +82,7 @@ import org.meshtastic.feature.settings.component.PersistenceSettingsContent
 import org.meshtastic.feature.settings.component.PrivacySettingsContent
 import org.meshtastic.feature.settings.component.RadioAdminAppBar
 import org.meshtastic.feature.settings.component.ThemePickerDialog
+import org.meshtastic.feature.settings.component.TurkMeshModeState
 import org.meshtastic.feature.settings.component.TurkMeshQuickSetupCard
 import org.meshtastic.feature.settings.component.UnitsOption
 import org.meshtastic.feature.settings.component.UnitsPickerDialog
@@ -240,6 +241,8 @@ fun SettingsScreen(
                 includeAppLocal = state.isLocal,
             )
 
+            val expertMode by TurkMeshModeState.expertMode.collectAsStateWithLifecycle()
+
             if (state.isLocal) {
                 val context = androidx.compose.ui.platform.LocalContext.current
                 TurkMeshQuickSetupCard(
@@ -265,6 +268,7 @@ fun SettingsScreen(
                 isManaged = localConfig.security?.is_managed ?: false,
                 connectionIdentity = connectionIdentity,
                 isOtaCapable = isOtaCapable,
+                expertMode = expertMode,
                 onRouteClick = { route ->
                     val navRoute =
                         when (route) {
@@ -304,18 +308,20 @@ fun SettingsScreen(
                 PermissionsSettingsContent(needsPreciseLocation = provideLocation)
 
                 ExpressiveSection(title = stringResource(Res.string.app_settings)) {
-                    PrivacySettingsContent(
-                        analyticsAvailable = appFunctionsAvailable,
-                        analyticsEnabled = viewModel.analyticsAllowedFlow.collectAsStateWithLifecycle(true).value,
-                        onToggleAnalytics = { viewModel.toggleAnalyticsAllowed() },
-                        provideLocation = provideLocation,
-                        onToggleLocation = { settingsViewModel.setProvideLocation(it) },
-                        homoglyphEnabled =
-                        viewModel.homoglyphEncodingEnabledFlow.collectAsStateWithLifecycle(false).value,
-                        onToggleHomoglyph = { viewModel.toggleHomoglyphCharactersEncodingEnabled() },
-                        startProvideLocation = { settingsViewModel.startProvidingLocation() },
-                        stopProvideLocation = { settingsViewModel.stopProvidingLocation() },
-                    )
+                    if (expertMode) {
+                        PrivacySettingsContent(
+                            analyticsAvailable = appFunctionsAvailable,
+                            analyticsEnabled = viewModel.analyticsAllowedFlow.collectAsStateWithLifecycle(true).value,
+                            onToggleAnalytics = { viewModel.toggleAnalyticsAllowed() },
+                            provideLocation = provideLocation,
+                            onToggleLocation = { settingsViewModel.setProvideLocation(it) },
+                            homoglyphEnabled =
+                            viewModel.homoglyphEncodingEnabledFlow.collectAsStateWithLifecycle(false).value,
+                            onToggleHomoglyph = { viewModel.toggleHomoglyphCharactersEncodingEnabled() },
+                            startProvideLocation = { settingsViewModel.startProvidingLocation() },
+                            stopProvideLocation = { settingsViewModel.stopProvidingLocation() },
+                        )
+                    }
                     AppearanceSettingsContent(
                         showFullMessageTimestamps = showFullMessageTimestamps,
                         onShowFullMessageTimestampsChange = settingsViewModel::setShowFullMessageTimestamps,
@@ -324,14 +330,16 @@ fun SettingsScreen(
                         unitsSummary = stringResource(UnitsOption.entries.first { it.override == unitsOverride }.label),
                         onShowUnitsPicker = { showUnitsPickerDialog = true },
                     )
-                    PersistenceSettingsContent(
-                        cacheLimit = settingsViewModel.dbCacheLimit.collectAsStateWithLifecycle().value,
-                        onCheckCacheLimitEvictionCount = { settingsViewModel.cachedDeviceCountExceeding(it) },
-                        onSetCacheLimit = { settingsViewModel.setDbCacheLimit(it) },
-                        nodeShortName = ourNode?.user?.short_name ?: "",
-                        onExportData = { settingsViewModel.saveDataCsv(it.toKmpUri()) },
-                        onExportNodeDb = { settingsViewModel.saveNodeDbJson(it) },
-                    )
+                    if (expertMode) {
+                        PersistenceSettingsContent(
+                            cacheLimit = settingsViewModel.dbCacheLimit.collectAsStateWithLifecycle().value,
+                            onCheckCacheLimitEvictionCount = { settingsViewModel.cachedDeviceCountExceeding(it) },
+                            onSetCacheLimit = { settingsViewModel.setDbCacheLimit(it) },
+                            nodeShortName = ourNode?.user?.short_name ?: "",
+                            onExportData = { settingsViewModel.saveDataCsv(it.toKmpUri()) },
+                            onExportNodeDb = { settingsViewModel.saveNodeDbJson(it) },
+                        )
+                    }
                     ListItem(
                         text = stringResource(Res.string.node_layout_section_title),
                         leadingIcon = MeshtasticIcons.List,

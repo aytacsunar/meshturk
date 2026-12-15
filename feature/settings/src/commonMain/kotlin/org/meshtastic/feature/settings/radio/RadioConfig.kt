@@ -94,6 +94,7 @@ fun RadioConfigItemList(
     isManaged: Boolean,
     connectionIdentity: ConnectionIdentity?,
     isOtaCapable: Boolean = false,
+    expertMode: Boolean = false,
     onRouteClick: (Enum<*>) -> Unit = {},
     onImport: () -> Unit = {},
     onExport: () -> Unit = {},
@@ -106,7 +107,6 @@ fun RadioConfigItemList(
     val waiting = state.responseState.isWaiting()
     val enabled = radioActionRowsEnabled(state.connected, waiting, isManaged)
     val readable = radioConfigRowsReadable(state.connected, state.isLocal, waiting, isManaged)
-    val expertMode by TurkMeshModeState.expertMode.collectAsState()
 
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         ExpressiveSection(title = stringResource(Res.string.configuration)) {
@@ -124,11 +124,15 @@ fun RadioConfigItemList(
             }
             RadioConfigContent(readable, onRouteClick)
             DeviceConfigContent(readable, onNavigate)
-            ModuleSettingsContent(readable, onNavigate)
+            if (expertMode) {
+                ModuleSettingsContent(readable, onNavigate)
+            }
             if (!state.isLocal && destNum != null) {
                 RemoteContactsRow(enabled = enabled, onClick = { onNavigate(SettingsRoute.RemoteContacts(destNum)) })
             }
-            AdministrationContent(enabled, onNavigate)
+            if (expertMode) {
+                AdministrationContent(enabled, onNavigate)
+            }
         }
 
         if (state.isLocal && expertMode) {
