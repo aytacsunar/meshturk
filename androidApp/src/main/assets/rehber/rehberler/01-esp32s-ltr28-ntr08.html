@@ -220,7 +220,7 @@
 esptool --chip esp32 --port COMx --baud 115200 --before no_reset write_flash 0x0 firmware-esp32s-ltr28-2.7.26.factory.bin
 
 # 2. Temel Radyo ve TA_Mesh Ayarları (Meshtastic CLI veya Mobil Uygulama)
-meshtastic --port COMx --set lora.region EU_868 --set lora.modem_preset MEDIUM_FAST --set lora.tx_power 20
+meshtastic --port COMx --set lora.region EU_868 --set lora.modem_preset LONG_FAST --set lora.tx_power 20
 meshtastic --port COMx --ch-index 0 --ch-set name "TA_Mesh" --ch-set psk none
 meshtastic --port COMx --set lora.ignore_mqtt false --set lora.config_ok_to_mqtt true
 
