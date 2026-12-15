@@ -60,7 +60,7 @@ abstract class GenerateWebBuildConfigTask : DefaultTask() {
                 |    const val VERSION_CODE: Int = ${versionCode.get()}
                 |    const val VERSION_NAME: String = "${versionName.get()}"
                 |    const val IS_DEBUG: Boolean = ${debug.get()}
-                |    const val APPLICATION_ID: String = "org.meshtastic.MeshtasticWeb"
+                |    const val APPLICATION_ID: String = "org.meshturk.MeshTurkWeb"
                 |    const val MIN_FW_VERSION: String = "${minFwVersion.get()}"
                 |    const val ABS_MIN_FW_VERSION: String = "${absMinFwVersion.get()}"
                 |}

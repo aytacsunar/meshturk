@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "Meshtastic",
-  "short_name": "Meshtastic",
-  "description": "Connect to Meshtastic radios over Bluetooth or USB, and message across the mesh.",
+  "name": "MeshTurk Web",
+  "short_name": "MeshTurk",
+  "description": "Bluetooth veya USB üzerinden LoRa Mesh cihazınıza tarayıcıdan bağlanın.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F5F6FA",
-  "theme_color": "#F5F6FA",
+  "background_color": "#070B14",
+  "theme_color": "#C8102E",
   "icons": [
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }

@@ -1,0 +1,52 @@
+name: Build MeshTurk Web App (Wasm)
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_to_pages:
+        description: "Derleme bitince docs/app/ altına yayınla (aytacsunar.github.io/meshturk/app/)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-web:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout MeshTurk
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Gradle Setup
+        uses: ./.github/actions/gradle-setup
+        with:
+          dependency_graph: disabled
+
+      - name: Build MeshTurk Wasm Web Distribution
+        run: ./gradlew :webApp:wasmJsBrowserDistribution -Dorg.gradle.isolated-projects=false --stacktrace
+
+      - name: Upload MeshTurk Web App Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeshTurk-web-app
+          path: webApp/build/dist/wasmJs/productionExecutable/
+          retention-days: 30
+
+      - name: Deploy Web App to docs/app (GitHub Pages)
+        if: ${{ github.event.inputs.deploy_to_pages != 'false' }}
+        run: |
+          rm -rf docs/app
+          mkdir -p docs/app
+          cp -r webApp/build/dist/wasmJs/productionExecutable/* docs/app/
+          git config user.name "MeshTurk Bot"
+          git config user.email "actions@github.com"
+          git add docs/app
+          if ! git diff --cached --quiet; then
+            git commit -m "Deploy MeshTurk Web App to docs/app"
+            git push origin HEAD:main
+          else
+            echo "No web app changes to publish."
+          fi
