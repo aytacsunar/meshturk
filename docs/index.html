@@ -3,49 +3,520 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MeshTurk — Türkiye İçin Çevrimdışı LoRa Mesh Uygulaması</title>
+  <title>MeshTurk — Türkiye İçin Çevrimdışı LoRa Mesh Haberleşme Uygulaması</title>
+  <meta name="description" content="MeshTurk: İnternet ve baz istasyonu olmadan çalışan, %100 Türkçe, Tek Tık TA_Mesh kurulumlu, Acil SOS destekli açık kaynaklı (GPL-3.0) Android LoRa Mesh uygulaması." />
   <style>
-    :root { --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --red:#e11d48; --line:#334155; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:'Segoe UI',system-ui,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
-    .wrap { max-width:860px; margin:36px auto; padding:0 18px 48px; text-align:center; }
-    .hero { background:#fff; border-radius:20px; padding:22px; margin-bottom:26px; }
-    .hero img { max-width:100%; max-height:240px; height:auto; border-radius:12px; }
-    h1 { margin:0 0 10px; font-size:2rem; }
-    p.sub { color:var(--muted); max-width:640px; margin:0 auto 24px; font-size:1.05rem; }
-    .btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:32px; }
-    .btn { display:inline-block; padding:12px 22px; border-radius:10px; font-weight:700; text-decoration:none; }
-    .btn-red { background:var(--red); color:#fff; }
-    .btn-ghost { background:var(--card); color:#fff; border:1px solid var(--line); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; text-align:left; }
-    .feat { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
-    .feat h3 { margin:0 0 6px; font-size:1.02rem; }
-    .feat p { margin:0; color:var(--muted); font-size:.92rem; }
-    footer { margin-top:36px; color:var(--muted); font-size:.86rem; }
-    footer a { color:#38bdf8; }
+    :root {
+      --bg: #070b14;
+      --bg2: #0d1424;
+      --card: rgba(17, 25, 44, 0.78);
+      --card-solid: #11192c;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --line: rgba(148, 163, 184, 0.16);
+      --red: #e11d48;
+      --red-glow: rgba(225, 29, 72, 0.35);
+      --cyan: #06b6d4;
+      --green: #22c55e;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(225, 29, 72, 0.18), transparent 60%),
+        radial-gradient(800px 480px at 85% 5%, rgba(6, 182, 212, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+
+    /* Sticky Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 20, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 12px var(--red);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .nav-links a { text-decoration: none; font-weight: 600; transition: color 0.15s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: var(--red);
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-weight: 700;
+      box-shadow: 0 4px 16px var(--red-glow);
+    }
+    .nav-cta:hover { background: #be123c; }
+
+    /* Container */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 42px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      color: #fda4af;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.1rem, 4.2vw, 3.15rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #ff4d6d, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin: 0 0 26px;
+      max-width: 560px;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #fff;
+      box-shadow: 0 8px 28px var(--red-glow);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+      color: #fff;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.11); }
+
+    .hero-visual {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.12);
+      text-align: center;
+    }
+    .hero-visual img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 14px;
+    }
+    .hero-caption {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 18px 0 56px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-lbl { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    /* Section Headings */
+    section { padding: 36px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 32px; }
+    .sec-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #38bdf8;
+      font-weight: 800;
+    }
+    .sec-head h2 { margin: 8px 0 10px; font-size: 1.9rem; letter-spacing: -0.02em; }
+    .sec-head p { margin: 0; color: var(--muted); }
+
+    /* Feature Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: rgba(56, 189, 248, 0.45); transform: translateY(-2px); }
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.28);
+    }
+    .icon-box.cyan { background: rgba(6, 182, 212, 0.14); border-color: rgba(6, 182, 212, 0.28); }
+    .icon-box.green { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.28); }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+    /* TA_Mesh Standard Panel */
+    .tamesh-panel {
+      background: linear-gradient(135deg, rgba(17, 25, 44, 0.95), rgba(30, 41, 59, 0.7));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 20px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .param-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .param-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    .param-table td:first-child { color: var(--muted); font-weight: 600; }
+    .param-table td:last-child { font-family: Consolas, monospace; font-weight: 700; color: #38bdf8; text-align: right; }
+
+    /* Guides Grid */
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .guide-pill {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .guide-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(225, 29, 72, 0.18);
+      color: #fda4af;
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .guide-pill strong { display: block; color: #fff; font-size: 0.92rem; }
+    .guide-pill span { color: var(--muted); font-size: 0.82rem; }
+
+    /* FAQ */
+    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 10px; }
+    details.faq {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    details.faq summary { cursor: pointer; font-weight: 700; font-size: 0.98rem; }
+    details.faq p { margin: 10px 0 0; color: var(--muted); font-size: 0.93rem; }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      border-top: 1px solid var(--line);
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .foot-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .foot-links a { color: #cbd5e1; text-decoration: none; font-weight: 600; }
+    .foot-links a:hover { color: #38bdf8; }
+
+    @media (max-width: 880px) {
+      .hero, .tamesh-panel { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="hero">
-      <img src="meshturk_banner.jpg" alt="MeshTurk" />
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-dot"></span>
+        <span>MeshTurk</span>
+      </a>
+      <div class="nav-links">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#tamesh">TA_Mesh Standardı</a>
+        <a href="#rehberler">13 Şema</a>
+        <a href="#sss">SSS</a>
+        <a href="gizlilik-politikasi.html">Gizlilik</a>
+        <a class="nav-cta" href="https://github.com/aytacsunar/meshturk/actions" target="_blank" rel="noopener">⬇ İndir</a>
+      </div>
     </div>
-    <h1>MeshTurk Android</h1>
-    <p class="sub">Türkiye için %100 Türkçe, internet ve baz istasyonu olmadan çalışan açık kaynaklı (GPL-3.0) LoRa Mesh haberleşme uygulaması.</p>
-    <div class="btns">
-      <a class="btn btn-red" href="https://github.com/aytacsunar/meshturk/actions" target="_blank" rel="noopener">⬇ APK İndir (GitHub)</a>
-      <a class="btn btn-ghost" href="https://github.com/aytacsunar/meshturk" target="_blank" rel="noopener">💻 Kaynak Kod</a>
-      <a class="btn btn-ghost" href="gizlilik-politikasi.html">🔒 Gizlilik Politikası</a>
+  </nav>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="pill">🇹🇷 Türkiye İçin Açık Kaynak LoRa Mesh • GPL-3.0</div>
+        <h1>İnternet ve Baz İstasyonu Olmadan <span>Kesintisiz Haberleşme</span></h1>
+        <p>
+          <strong>MeshTurk</strong>, telefonunuzu 868 MHz LoRa telsiz modülüne bağlayarak deprem, afet ve doğa şartlarında kilometrelerce uzağa şifreli mesaj, konum ve Acil SOS göndermenizi sağlayan %100 Türkçe Android uygulamasıdır.
+        </p>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="https://github.com/aytacsunar/meshturk/actions" target="_blank" rel="noopener">⬇ Android APK / AAB İndir</a>
+          <a class="btn btn-secondary" href="https://github.com/aytacsunar/meshturk" target="_blank" rel="noopener">💻 GitHub Kaynak Kod</a>
+          <a class="btn btn-secondary" href="gizlilik-politikasi.html">🔒 Gizlilik Politikası</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="meshturk_banner.jpg" alt="MeshTurk Ay-Yıldız LoRa Mesh Logosu" />
+        <div class="hero-caption">
+          <span>📡 EU_868 • MEDIUM_FAST</span>
+          <span>📦 org.meshturk.app</span>
+          <span>🛡️ Sıfır Reklam &amp; Takip</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">%100</div>
+        <div class="stat-lbl">Türkçe Arayüz &amp; 651 Ayar Açıklaması</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1 Tık</div>
+        <div class="stat-lbl">Otomatik TA_Mesh Türkiye Kurulumu</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">13 Şema</div>
+        <div class="stat-lbl">Gömülü Çevrimdışı Donanım Rehberi</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0 KB</div>
+        <div class="stat-lbl">Buluta Gönderilen Kişisel Veri</div>
+      </div>
     </div>
-    <div class="grid">
-      <div class="feat"><h3>%100 Türkçe Arayüz</h3><p>Tüm menüler, harita ve radyo/cihaz ayar açıklamaları eksiksiz Türkçe.</p></div>
-      <div class="feat"><h3>Tek Tık TA_Mesh</h3><p>EU_868, MEDIUM_FAST ve TA_Mesh kanalını tek dokunuşla kurar.</p></div>
-      <div class="feat"><h3>Tek Tuş ACİL SOS</h3><p>2 aşamalı onayla GPS konumu ve pil yüzdesini Kanal 0'dan yayınlar.</p></div>
-      <div class="feat"><h3>Çevrimdışı Rehber</h3><p>13 donanım bağlantı şeması ve solar kurulum makalesi uygulamanın içinde gömülü.</p></div>
+
+    <!-- Features -->
+    <section id="ozellikler">
+      <div class="sec-head">
+        <div class="sec-tag">Neden MeshTurk?</div>
+        <h2>Saha ve Acemi Kullanıcılar İçin Baştan Sadeleştirildi</h2>
+        <p>Resmi Meshtastic altyapısının tüm gücünü korurken, Türkiye topluluğunun gerçek ihtiyaçlarına göre optimize edildi.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box">🇹🇷</div>
+          <h3>%100 Türkçe Arayüz</h3>
+          <p>2.499 menü metni, 26 çoğul ifade, 651 teknik radyo/cihaz ayar açıklaması ve ana ekran widget'larının tamamı anlaşılır Türkçedir.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box cyan">⚡</div>
+          <h3>Tek Tık TA_Mesh Kurulumu</h3>
+          <p>Ayarlar'daki tek butonla yeni cihazınıza <code>EU_868</code>, <code>MEDIUM_FAST</code>, <code>Hop: 3</code> ve <code>TA_Mesh</code> kanalını saniyeler içinde yazar.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🚨</div>
+          <h3>Tek Tuş ACİL SOS</h3>
+          <p>2 aşamalı güvenlik onayıyla GPS koordinatınızı, pil yüzdenizi ve kısa acil notunuzu tek LoRa paketinde Kanal 0'dan yayınlar.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box green">🎛️</div>
+          <h3>Sade Mod &amp; Uzman Modu</h3>
+          <p>Varsayılan Sade Mod karmaşık 11 niş modülü, Debug Panel, TAK ve DFU'yu gizler; isteyenler tek anahtarla Uzman Modu'nu açar.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box cyan">📘</div>
+          <h3>Çevrimdışı Kurulum Rehberi</h3>
+          <p>Pro Micro nRF52840, ESP-32S ve güneş enerjili çatı rölesi dahil 13 adım adım şema ve rehber uçak modunda bile uygulamanın içindedir.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box green">🔒</div>
+          <h3>Sıfır Takip &amp; Yan Yana Kurulum</h3>
+          <p>Reklam, analitik ve Google Play bağımlılığı yoktur. <code>org.meshturk.app</code> paket kimliğiyle resmi Meshtastic ile yan yana çalışır.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TA_Mesh Standard -->
+    <section id="tamesh">
+      <div class="tamesh-panel">
+        <div>
+          <div class="sec-tag">Türkiye Mesh Standardı</div>
+          <h2 style="margin:8px 0 12px;">Tek Dokunuşla Tüm Türkiye Ağına Katılın</h2>
+          <p style="color:var(--muted);margin:0 0 18px;">
+            Yeni bir nRF52840 veya ESP32 cihazı bağladığınızda karmaşık frekans, kanal ve MQTT ayarlarıyla uğraşmayın.
+            <strong>TA_Mesh Saf RF</strong> (taşınabilir ve güneş enerjili cihazlar) veya <strong>Gateway (MQTT)</strong> butonuna basmanız yeterli.
+          </p>
+          <a class="btn btn-primary" href="https://github.com/aytacsunar/meshturk#readme" target="_blank" rel="noopener">📖 Kurulum Dokümanını Oku</a>
+        </div>
+        <div>
+          <table class="param-table">
+            <tr><td>Bölge (Region)</td><td>EU_868 (868 MHz)</td></tr>
+            <tr><td>Modem Preset</td><td>MEDIUM_FAST</td></tr>
+            <tr><td>Sıçrama (Hop Limit)</td><td>3</td></tr>
+            <tr><td>Kanal 0 (Birincil)</td><td>TA_Mesh (Açık)</td></tr>
+            <tr><td>MQTT Uyumluluk</td><td>ignore_mqtt = false</td></tr>
+            <tr><td>Bluetooth PIN</td><td>123456</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 Bundled Guides -->
+    <section id="rehberler">
+      <div class="sec-head">
+        <div class="sec-tag">Uygulama İçi Bilgi Bankası</div>
+        <h2>Gömülü 13 Çevrimdışı Donanım &amp; Solar Rehberi</h2>
+        <p>İnternet yokken bile telefonunuzdan yüksek çözünürlüklü pin şemalarına, malzeme listelerine ve kritik uyarılara ulaşın.</p>
+      </div>
+      <div class="guides-grid">
+        <div class="guide-pill"><span class="guide-num">1</span><div><strong>NodeMCU ESP-32S ↔ LTR28/NTR08</strong><span>9 kablo, +20 dBm, Wi-Fi/MQTT</span></div></div>
+        <div class="guide-pill"><span class="guide-num">2</span><div><strong>Pro Micro nRF52840 ↔ NTR08RSH8</strong><span>~12 mA ultra düşük güç, tek pille 8–10 gün</span></div></div>
+        <div class="guide-pill"><span class="guide-num">3</span><div><strong>Pro Micro nRF ↔ Wio-SX1262</strong><span>1.8V TCXO, +22 dBm, RXEN bağlantısı</span></div></div>
+        <div class="guide-pill"><span class="guide-num">4</span><div><strong>nRF52840 Pil Ölçümü (2× 100kΩ)</strong><span>Pin 031 ADC bölücü, gerçek pil yüzdesi</span></div></div>
+        <div class="guide-pill"><span class="guide-num">5</span><div><strong>ESP32 18650 Mini UPS (MT3608)</strong><span>Elektrik kesintisine karşı 5.0V koruma</span></div></div>
+        <div class="guide-pill"><span class="guide-num">6</span><div><strong>ESP32-32D DIY v1 &amp; Ra-02 (433 MHz)</strong><span>Standart DIY v1 ve 433 MHz alternatifleri</span></div></div>
+        <div class="guide-pill"><span class="guide-num">7</span><div><strong>Ekonomik Balkon Solar (nRF52840)</strong><span>6V 2–3W + 2× 18650 • 15–18 gün güneşsiz</span></div></div>
+        <div class="guide-pill"><span class="guide-num">8</span><div><strong>365 Gün Çatı / Dağ Rölesi (MPPT)</strong><span>6V 5–6W + CN3791 + 4× 18650 • 30–35 gün</span></div></div>
+        <div class="guide-pill"><span class="guide-num">9</span><div><strong>ESP-32S 12V Solar İstasyonu</strong><span>12V 10–20W + 10A PWM + 7Ah Akü + 5V Buck</span></div></div>
+        <div class="guide-pill"><span class="guide-num">10</span><div><strong>NE555 Sabah Güneş Reset Devresi</strong><span>Gece 0 mA, gün doğumunda otomatik reset</span></div></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="sss">
+      <div class="sec-head">
+        <div class="sec-tag">Sık Sorulan Sorular</div>
+        <h2>Hızlı Cevaplar</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>MeshTurk hangi cihazlarla uyumludur?</summary>
+          <p>Meshtastic uyumlu tüm nRF52840 (Pro Micro, XIAO, RAK WisBlock, T-Echo) ve ESP32 (NodeMCU ESP-32S, Heltec V3, LilyGO T-Beam/T-Deck) cihazlarıyla %100 uyumludur.</p>
+        </details>
+        <details class="faq">
+          <summary>Resmi Meshtastic kullanan arkadaşlarımla haberleşebilir miyim?</summary>
+          <p>Evet! MeshTurk standart Meshtastic protokolünü kullanır. Aynı bölge (<code>EU_868</code>), modem (<code>MEDIUM_FAST</code>) ve kanalda (<code>TA_Mesh</code>) olan tüm resmi Meshtastic cihazlarıyla sorunsuz mesajlaşır.</p>
+        </details>
+        <details class="faq">
+          <summary>İnternet veya SIM kart gerekiyor mu?</summary>
+          <p>Hayır. Telefonunuz Bluetooth veya USB ile kendi LoRa cihazınıza bağlanır; tüm haberleşme 868 MHz radyo dalgaları üzerinden tamamen internetsiz gerçekleşir.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-links">
+      <a href="https://github.com/aytacsunar/meshturk" target="_blank" rel="noopener">GitHub Deposu</a>
+      <a href="https://github.com/aytacsunar/meshturk/actions" target="_blank" rel="noopener">APK / AAB Derlemeleri</a>
+      <a href="gizlilik-politikasi.html">Gizlilik Politikası</a>
+      <a href="mailto:aytacsunar@gmail.com">İletişim</a>
     </div>
-    <footer>
-      Meshtastic (GPL-3.0) tabanlıdır • <a href="gizlilik-politikasi.html">Gizlilik Politikası</a> • <a href="https://github.com/aytacsunar/meshturk">GitHub</a>
-    </footer>
-  </div>
+    <div>MeshTurk • Resmi <a href="https://github.com/meshtastic/Meshtastic-Android" target="_blank" rel="noopener">Meshtastic-Android</a> üzerine GNU GPL-3.0 açık kaynak lisansıyla geliştirilmiştir.</div>
+  </footer>
 </body>
 </html>
