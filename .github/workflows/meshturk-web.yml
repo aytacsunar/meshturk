@@ -26,7 +26,7 @@ jobs:
           dependency_graph: disabled
 
       - name: Build MeshTurk Wasm Web Distribution
-        run: ./gradlew :webApp:wasmJsBrowserDistribution -Dorg.gradle.isolated-projects=false --stacktrace
+        run: ./gradlew :webApp:wasmJsBrowserDistribution -Pmeshtastic.web=true -Dorg.gradle.isolated-projects=false --stacktrace
 
       - name: Upload MeshTurk Web App Artifact
         uses: actions/upload-artifact@v4
