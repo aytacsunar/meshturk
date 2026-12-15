@@ -948,7 +948,7 @@ open class RadioConfigViewModel(
 
     /**
      * TurkMesh 1-click Turkey (TA_Mesh) preset:
-     * Applies EU_868, MEDIUM_FAST, hop_limit=3, ignore_mqtt=false, config_ok_to_mqtt=true,
+     * Applies EU_868, LONG_FAST, hop_limit=3, ignore_mqtt=false, config_ok_to_mqtt=true,
      * and sets Channel 0 to open community channel "TA_Mesh".
      */
     fun applyTurkMeshPreset(includeMqttGateway: Boolean = false) {
@@ -958,7 +958,7 @@ open class RadioConfigViewModel(
             currentLora.newBuilder().also { wb ->
                 wb.use_preset = true
                 wb.region = Config.LoRaConfig.RegionCode.EU_868
-                wb.modem_preset = Config.LoRaConfig.ModemPreset.MEDIUM_FAST
+                wb.modem_preset = Config.LoRaConfig.ModemPreset.LONG_FAST
                 wb.tx_enabled = true
                 wb.hop_limit = 3
                 wb.ignore_mqtt = false
@@ -984,7 +984,7 @@ open class RadioConfigViewModel(
         safeLaunch(tag = "turkMeshSnackbar") {
             val modeText = if (includeMqttGateway) "Gateway (MQTT)" else "Saf RF"
             snackbarManager.showSnackbar(
-                message = "TA_Mesh ($modeText • EU_868 / MEDIUM_FAST) ayarları gönderildi.",
+                message = "TA_Mesh ($modeText • EU_868 / LONG_FAST) ayarları gönderildi.",
             )
         }
     }

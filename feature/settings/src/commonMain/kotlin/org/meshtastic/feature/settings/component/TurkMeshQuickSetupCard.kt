@@ -57,7 +57,7 @@ fun TurkMeshQuickSetupCard(
     val primaryChannel = state.channelList.firstOrNull()
     val isTaMeshReady =
         lora?.region == Config.LoRaConfig.RegionCode.EU_868 &&
-            lora.modem_preset == Config.LoRaConfig.ModemPreset.MEDIUM_FAST &&
+            lora.modem_preset == Config.LoRaConfig.ModemPreset.LONG_FAST &&
             primaryChannel?.name == "TA_Mesh"
 
     pendingGatewayMode?.let { isGateway ->
@@ -69,7 +69,7 @@ fun TurkMeshQuickSetupCard(
                 Text(
                     "Bağlı cihaza $modeLabel ayarları uygulanacak:\n\n" +
                         "• Bölge: EU_868\n" +
-                        "• Modem: MEDIUM_FAST (Hop: 3)\n" +
+                        "• Modem: LONG_FAST (Hop: 3)\n" +
                         "• Kanal 0: TA_Mesh (Açık Topluluk Kanalı)\n" +
                         "• MQTT Uyumluluk: Ignore MQTT Kapalı, OK to MQTT Açık\n" +
                         "• Kanal 0 Uplink/Downlink: " + (if (isGateway) "Açık" else "Kapalı"),
@@ -157,7 +157,7 @@ fun TurkMeshQuickSetupCard(
             Text(
                 text =
                 if (isTaMeshReady) {
-                    "MeshTurk • TA_Mesh Hazır (EU_868 / MEDIUM_FAST)"
+                    "MeshTurk • TA_Mesh Hazır (EU_868 / LONG_FAST)"
                 } else {
                     "MeshTurk • Tek Tık Türkiye (TA_Mesh) Kurulumu"
                 },
@@ -173,9 +173,9 @@ fun TurkMeshQuickSetupCard(
             Text(
                 text =
                 if (!state.connected) {
-                    "Tek tıkla EU_868, MEDIUM_FAST ve TA_Mesh kanalını kurmak için önce radyoyu bağlayın."
+                    "Tek tıkla EU_868, LONG_FAST ve TA_Mesh kanalını kurmak için önce radyoyu bağlayın."
                 } else {
-                    "EU_868 • MEDIUM_FAST • Kanal 0: TA_Mesh • Hop: 3 ayarlarını cihaza otomatik uygular."
+                    "EU_868 • LONG_FAST • Kanal 0: TA_Mesh • Hop: 3 ayarlarını cihaza otomatik uygular."
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color =

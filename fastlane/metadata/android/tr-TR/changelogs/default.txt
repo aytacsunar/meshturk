@@ -1,6 +1,6 @@
 MeshTurk 1.0 İlk Sürüm:
 • %100 Türkçe arayüz ve radyo ayar açıklamaları
-• Tek tık TA_Mesh (EU_868 / MEDIUM_FAST) kurulumu
+• Tek tık TA_Mesh (EU_868 / LONG_FAST) kurulumu
 • GPS ve pil yüzdeli Tek Tuş ACİL SOS
 • 13 makalelik çevrimdışı donanım kurulum rehberi
 • Özgün Ay-Yıldız Mesh ikonu ve kırmızı MeshTurk teması

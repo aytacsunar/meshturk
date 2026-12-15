@@ -2,7 +2,7 @@ MeshTurk, internet ve cep telefonu baz istasyonu olmadan kilometrelerce uzağa �
 
 ÖNE ÇIKAN ÖZELLİKLER:
 • %100 Türkçe Arayüz: Tüm ekranlar, harita ve radyo/cihaz ayar açıklamaları eksiksiz Türkçedir.
-• Tek Tık Türkiye (TA_Mesh) Hızlı Kurulumu: Bağlı nRF52840 veya ESP32 cihazına tek dokunuşla EU_868, MEDIUM_FAST, Hop: 3 ve Kanal 0: TA_Mesh ayarlarını otomatik uygular (Saf RF ve Gateway MQTT modları).
+• Tek Tık Türkiye (TA_Mesh) Hızlı Kurulumu: Bağlı nRF52840 veya ESP32 cihazına tek dokunuşla EU_868, LONG_FAST, Hop: 3 ve Kanal 0: TA_Mesh ayarlarını otomatik uygular (Saf RF ve Gateway MQTT modları).
 • Tek Tuş ACİL SOS: 2 aşamalı onay penceresiyle GPS koordinatınızı, pil yüzdenizi ve isteğe bağlı kısa notunuzu Kanal 0 üzerinden tek LoRa paketinde tüm yakındaki düğümlere yayınlar.
 • Gömülü Çevrimdışı Kurulum Rehberi: Pro Micro nRF52840, NodeMCU ESP-32S, güneş enerjili balkon ve 365 gün çatı rölesi dahil 13 adım adım şema ve rehber internet olmadan uygulamanın içindedir.
 • Özgür Çevrimdışı Haritalar: OpenStreetMap / MapLibre desteği ile internetsiz harita ve düğüm takibi.

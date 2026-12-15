@@ -31,7 +31,7 @@ Telefonunuzu Bluetooth (BLE), USB veya Wi-Fi (TCP) üzerinden düşük maliyetli
 | Özellik | Açıklama |
 | :--- | :--- |
 | **%100 Türkçe Arayüz** | 2.499 ana metin, 26 çoğul ifade, **651 radyo/cihaz ayar açıklaması** ve ana ekran widget'larının tamamı doğal Türkçeye çevrildi. |
-| **Tek Tık `TA_Mesh` Kurulumu** | Ayarlar ekranındaki tek butonla bağlı cihaza **EU_868 + MEDIUM_FAST + Hop: 3 + Kanal 0: TA_Mesh** ayarlarını otomatik uygular (*Saf RF* veya *Gateway MQTT* seçimiyle). |
+| **Tek Tık `TA_Mesh` Kurulumu** | Ayarlar ekranındaki tek butonla bağlı cihaza **EU_868 + LONG_FAST + Hop: 3 + Kanal 0: TA_Mesh** ayarlarını otomatik uygular (*Saf RF* veya *Gateway MQTT* seçimiyle). |
 | **Tek Tuş `ACİL SOS`** | 2 aşamalı onay penceresiyle GPS koordinatınızı, pil yüzdenizi ve isteğe bağlı kısa notunuzu tek LoRa paketinde Kanal 0'dan tüm yakındaki düğümlere yayınlar. |
 | **Çevrimdışı Kurulum Rehberi** | Uygulama içine gömülü **13 adım adım makale ve 13 bağlantı şeması** (uçak modunda / internetsiz sahada bile açılır). |
 | **Sade Mod / Uzman Modu** | Varsayılan **Sade Mod** ile 11 aşırı teknik modül, Debug Panel, TAK ve DFU gizlenir; isteyenler tek anahtarla **Uzman Modu**'nu açabilir. |
@@ -47,7 +47,7 @@ Uygulama içindeki **Tek Tık Türkiye Kurulumu** cihazınıza şu standart para
 | Parametre | Değer | Açıklama |
 | :--- | :--- | :--- |
 | **Bölge (`Region`)** | `EU_868` | Türkiye / Avrupa 868 MHz lisanssız ISM bandı |
-| **Modem Preset** | `MEDIUM_FAST` | Türkiye `TA_Mesh` topluluk standardı (yüksek kapasite + iyi menzil) |
+| **Modem Preset** | `LONG_FAST` | Türkiye `TA_Mesh` topluluk standardı (yüksek kapasite + iyi menzil) |
 | **Sıçrama (`Hop Limit`)** | `3` | Dengeli mesh yayılımı |
 | **Kanal 0 Adı** | `TA_Mesh` | Açık topluluk kanalı (PSK: Boş) |
 | **MQTT Uyumluluğu** | `ignore_mqtt = false`, `ok_to_mqtt = true` | Yerel ağ geçitleri üzerinden gelen paketleri görür |
@@ -94,7 +94,7 @@ Uygulama içinde **Ayarlar → Kurulum Rehberi** butonuna basarak internet olmad
 - **Sade Mod / Uzman Modu:** Acemi kullanıcılar için karmaşık 11 niş modül, TAK Server, Debug Panel, DFU ve yedekleme araçları varsayılan olarak gizlendi; Ayarlar'daki **Uzman Modu** anahtarıyla istenildiğinde açılabiliyor.
 - **Harita Temizliği:** Çalışmayan uygulama içi harita sekmesi, düğüm detayındaki gömülü harita ve konum geçmişi harita butonu kaldırıldı *(GPS koordinatları üzerinden telefondaki harita uygulamasına geçiş ve Pusula korundu)*.
 - **%100 Türkçe Arayüz:** `strings.xml` (2.499 metin + 26 çoğul), `schema_strings.xml` (651 radyo/cihaz ayar açıklaması) ve ana ekran widget'larının tamamı Türkçeleştirildi.
-- **Tek Tık `TA_Mesh` & `ACİL SOS`:** Ayarlar ekranına `EU_868 / MEDIUM_FAST / TA_Mesh` hızlı kurulumu (Saf RF & Gateway MQTT) ve 2 aşamalı onaylı GPS + pil yüzdeli Acil SOS yayını eklendi.
+- **Tek Tık `TA_Mesh` & `ACİL SOS`:** Ayarlar ekranına `EU_868 / LONG_FAST / TA_Mesh` hızlı kurulumu (Saf RF & Gateway MQTT) ve 2 aşamalı onaylı GPS + pil yüzdeli Acil SOS yayını eklendi.
 - **Gömülü Çevrimdışı Kurulum Rehberi:** 13 donanım bağlantı makalesi ve yüksek çözünürlüklü PNG şeması uygulamanın içine çevrimdışı olarak eklendi.
 - **Marka, Web & Mağaza Varlıkları:** Özgün Ay-Yıldız Mesh uygulama ikonu (`372×310` büyütülmüş), `512×512` Play Store ikonu, `1024×500` özellik grafiği, GitHub Pages tanıtım sayfası ve Gizlilik Politikası yayına alındı.
 
