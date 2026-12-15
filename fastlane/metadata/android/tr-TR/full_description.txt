@@ -1,0 +1,14 @@
+MeshTurk, internet ve cep telefonu baz istasyonu olmadan kilometrelerce uzağa şifreli mesaj ve konum göndermenizi sağlayan, Türkiye topluluğuna özel %100 Türkçe açık kaynaklı (GPL-3.0) LoRa Mesh haberleşme uygulamasıdır.
+
+ÖNE ÇIKAN ÖZELLİKLER:
+• %100 Türkçe Arayüz: Tüm ekranlar, harita ve radyo/cihaz ayar açıklamaları eksiksiz Türkçedir.
+• Tek Tık Türkiye (TA_Mesh) Hızlı Kurulumu: Bağlı nRF52840 veya ESP32 cihazına tek dokunuşla EU_868, MEDIUM_FAST, Hop: 3 ve Kanal 0: TA_Mesh ayarlarını otomatik uygular (Saf RF ve Gateway MQTT modları).
+• Tek Tuş ACİL SOS: 2 aşamalı onay penceresiyle GPS koordinatınızı, pil yüzdenizi ve isteğe bağlı kısa notunuzu Kanal 0 üzerinden tek LoRa paketinde tüm yakındaki düğümlere yayınlar.
+• Gömülü Çevrimdışı Kurulum Rehberi: Pro Micro nRF52840, NodeMCU ESP-32S, güneş enerjili balkon ve 365 gün çatı rölesi dahil 13 adım adım şema ve rehber internet olmadan uygulamanın içindedir.
+• Özgür Çevrimdışı Haritalar: OpenStreetMap / MapLibre desteği ile internetsiz harita ve düğüm takibi.
+• Bluetooth, USB ve Wi-Fi (TCP) Bağlantısı: Tüm standart SX1262 / SX1276 Meshtastic uyumlu cihazlarla tam uyumludur.
+
+AÇIK KAYNAK & GİZLİLİK:
+MeshTurk hiçbir kişisel verinizi toplamaz, reklam veya takip kodu içermez. Resmi Meshtastic-Android (GPL-3.0) açık kaynak projesi üzerine geliştirilmiştir.
+Kaynak kod: https://github.com/aytacsunar/meshturk
+Gizlilik Politikası: https://aytacsunar.github.io/meshturk/gizlilik-politikasi.html

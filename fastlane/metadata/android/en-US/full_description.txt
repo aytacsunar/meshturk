@@ -1,0 +1,11 @@
+MeshTurk is an open-source (GPL-3.0) off-grid LoRa Mesh communication app tailored for Turkey, derived from Meshtastic-Android.
+
+KEY FEATURES:
+• Full Turkish & English UI with complete radio/device configuration descriptions.
+• 1-Tap Turkey (TA_Mesh) Quick Setup: Configures EU_868, MEDIUM_FAST, Hop 3, and Channel 0 (TA_Mesh) in one tap (Pure RF or MQTT Gateway modes).
+• 1-Tap Emergency SOS: 2-step confirmed emergency broadcast with GPS coordinates, battery level, and optional note over LoRa Channel 0.
+• Bundled Offline Setup Guide: 13 step-by-step wiring schematics and solar station guides viewable completely offline.
+• Privacy First: Zero tracking, zero ads, local storage only.
+
+Source code (GPL-3.0): https://github.com/aytacsunar/meshturk
+Privacy Policy: https://aytacsunar.github.io/meshturk/gizlilik-politikasi.html

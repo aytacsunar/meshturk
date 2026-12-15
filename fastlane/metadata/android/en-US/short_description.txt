@@ -1,0 +1,1 @@
+Off-grid LoRa Mesh messaging for Turkey with TA_Mesh quick setup & Emergency SOS.

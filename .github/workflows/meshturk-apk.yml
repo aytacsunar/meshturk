@@ -1,0 +1,28 @@
+name: Build MeshTurk Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout MeshTurk
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Gradle & Android SDK Setup
+        uses: ./.github/actions/gradle-setup
+        with:
+          dependency_graph: disabled
+
+      - name: Assemble MeshTurk F-Droid Debug APK (Turkish Included)
+        run: ./gradlew :androidApp:assembleFdroidDebug -Pmeshtastic.disableAbiSplits=true -Dorg.gradle.isolated-projects=false --stacktrace
+
+      - name: Upload MeshTurk APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeshTurk-fdroid-debug-apk
+          path: androidApp/build/outputs/apk/fdroid/debug/*.apk
+          retention-days: 30
